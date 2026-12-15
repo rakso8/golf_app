@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules/
+dist/
+dev-dist/
+*.local
+.vite/
+
+# Personal data: never commit
+*.xlsx
+*.xls
+*.csv
+*.backup.json
+backups/
+
+# Secrets and editor/OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/settings.local.json
