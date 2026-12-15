@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umbriago — design mockups</title>
+<style>
+/* ===================================================================
+   PAGE CHROME (not part of the app design)
+   =================================================================== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  background:#E7E8E4;color:#1b1d1b;padding:40px 32px 120px;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.page-head{max-width:1100px;margin:0 auto 28px}
+.page-head h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;font-weight:700}
+.page-head p{color:#555a55;max-width:760px;margin-top:8px}
+.controls{position:sticky;top:0;z-index:50;margin:0 -32px 32px;padding:12px 32px;
+  background:rgba(231,232,228,.82);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+  display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:13px;color:#555a55;
+  border-bottom:1px solid rgba(0,0,0,.06)}
+.controls .grp{display:flex;align-items:center;gap:8px}
+.controls .seg-c{display:inline-flex;background:rgba(0,0,0,.07);border-radius:9px;padding:2px}
+.controls .seg-c button{padding:5px 11px;border-radius:7px;font-size:13px;color:#333;transition:background .15s}
+.controls .seg-c button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.controls a{color:#1E7A4C;text-decoration:none;font-weight:600}
+.controls .reset{padding:5px 11px;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.1);font-size:13px}
+.controls .reset:active{transform:scale(.97)}
+.dir{max-width:none;margin:0 0 72px}
+.dir-head{max-width:1100px;margin:0 auto 22px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.dir-head .tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#1b1d1b;border-radius:6px;padding:3px 8px}
+.dir-head h2{font-size:28px;letter-spacing:-.015em;line-height:1.15}
+.dir-head p{flex-basis:100%;color:#555a55;max-width:820px}
+.dir-head .rec{font-size:12px;font-weight:700;color:#1E7A4C;background:rgba(30,122,76,.12);border-radius:6px;padding:3px 8px}
+.screens{display:flex;flex-wrap:wrap;gap:40px 48px;justify-content:center}
+.pair{display:flex;flex-direction:column;gap:12px;align-items:center}
+.pair-phones{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.cap{font-size:13px;color:#555a55;text-align:center}
+.cap b{color:#1b1d1b}
+body.only-light .phone.dark, body.only-dark .phone.light{display:none}
+.wide-wrap{display:flex;flex-direction:column;gap:28px;align-items:safe center;margin-top:48px;overflow-x:auto;padding-bottom:8px}
+.zoomable{zoom:var(--z,1)}
+.notes{max-width:1100px;margin:0 auto;color:#555a55;font-size:13px}
+.notes li{margin-left:18px}
+
+/* ===================================================================
+   PHONE FRAME
+   =================================================================== */
+.phone{width:410px;height:864px;border-radius:60px;padding:10px;background:#0d0e0d;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.4);flex:none}
+.screen{position:relative;width:390px;height:844px;border-radius:50px;overflow:hidden;
+  background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.35;
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.statusbar{position:absolute;top:0;left:0;right:0;height:50px;z-index:5;display:flex;justify-content:space-between;
+  align-items:center;padding:6px 34px 0 46px;font:600 16px/1 var(--font);color:var(--status);pointer-events:none}
+.statusbar.glass{background:var(--bar);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%)}
+.statusbar svg{display:block}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:122px;height:35px;border-radius:20px;background:#000;z-index:6}
+.content{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:50px 0 40px;scrollbar-width:none}
+.content::-webkit-scrollbar{display:none}
+.content.has-bar{padding-bottom:110px}
+.homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--text);opacity:.85;z-index:7}
+.toolbar{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:10px 16px 34px;
+  background:var(--bar);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);
+  border-top:.5px solid var(--sep)}
+
+/* ===================================================================
+   SHARED APP COMPONENTS (each direction re-skins them via tokens)
+   =================================================================== */
+.screen button{font-family:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.screen button:active{transform:scale(.96);transition:transform 90ms ease-out}
+.pad{padding:0 16px}
+.sec{margin-top:24px}
+.sec-label{font-size:13px;color:var(--text2);text-transform:uppercase;letter-spacing:.04em;margin:0 16px 8px;font-weight:500}
+.navrow{display:flex;justify-content:space-between;align-items:center;height:44px;padding:0 8px 0 8px;color:var(--accent);font-size:17px}
+.navrow .nav-title{color:var(--text);font-weight:600}
+.navrow button{display:flex;align-items:center;gap:2px;padding:8px;color:var(--accent);font-size:17px}
+.big-title{font:700 34px/1.12 var(--display);letter-spacing:-.022em;padding:2px 16px 0}
+.sub{color:var(--text2);font-size:15px}
+.card{background:var(--surface);border-radius:var(--r);margin:0 16px}
+.list{background:var(--surface);border-radius:var(--r);margin:0 16px;overflow:hidden}
+.li{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 16px;position:relative}
+.li+.li::before{content:"";position:absolute;top:0;right:0;left:16px;border-top:.5px solid var(--sep)}
+.li.icon+.li.icon::before{left:56px}
+.li .grow{flex:1;min-width:0}
+.li .t{font-size:16px}
+.li .s{font-size:13px;color:var(--text2)}
+.li .v{color:var(--text2);font-size:15px}
+.chev{color:var(--text3);flex:none}
+.ico{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:var(--rb);font-weight:600;font-size:17px;width:100%}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.secondary{background:var(--accent-soft);color:var(--accent)}
+.btn.small{height:36px;font-size:15px;width:auto;padding:0 16px}
+.b-c{color:var(--blue)} .o-c{color:var(--orange)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:12px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.b{background:var(--blue-soft);color:var(--blue)}
+.pill.o{background:var(--orange-soft);color:var(--orange)}
+.pill.n{background:var(--surface2);color:var(--text2)}
+.pill .sw{width:8px;height:8px;border-radius:50%;background:currentColor}
+.dotrow{display:inline-flex;gap:3px;vertical-align:middle;margin-left:6px}
+.dotrow i{width:6px;height:6px;border-radius:50%;background:var(--text);opacity:.55}
+.banner{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:var(--r);margin:0 16px;background:var(--warn-soft);color:var(--text)}
+.banner .bi{color:var(--warn);flex:none;margin-top:1px}
+.banner .bt{font-size:14px;line-height:1.35;flex:1}
+.banner .bt b{display:block;font-weight:600;font-size:15px}
+.banner .bl{color:var(--accent);font-weight:600;font-size:14px;margin-top:6px;display:inline-block}
+
+/* player rows (hole screen) */
+.team{margin:0 16px}
+.team+.team{margin-top:12px}
+.team-h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:0 4px 6px}
+.team-h .sw{width:10px;height:10px;border-radius:50%}
+.team.b .team-h{color:var(--blue)} .team.b .team-h .sw{background:var(--blue)}
+.team.o .team-h{color:var(--orange)} .team.o .team-h .sw{background:var(--orange)}
+.team-h .tot{margin-left:auto;font-weight:600;letter-spacing:0;text-transform:none;color:var(--text2)}
+.prows{background:var(--surface);border-radius:var(--r);overflow:hidden}
+.prow{display:flex;align-items:center;gap:8px;padding:9px 10px 9px 14px;min-height:62px;position:relative}
+.prow+.prow::before{content:"";position:absolute;top:0;left:14px;right:0;border-top:.5px solid var(--sep)}
+.pn{flex:1;min-width:0;overflow:hidden}
+.pn .nm{font-size:17px;font-weight:600;white-space:nowrap}
+.pn .meta{font-size:12px;color:var(--text2);margin-top:2px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.bird{font-size:11px;font-weight:700;letter-spacing:.03em;color:var(--accent);background:var(--accent-soft);border-radius:5px;padding:1px 5px}
+.pts{width:40px;text-align:center;flex:none}
+.pts b{display:block;font-size:20px;font-weight:700;line-height:1}
+.pts span{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.06em}
+.step{display:flex;align-items:center;flex:none;width:118px;height:44px;border-radius:12px;background:var(--surface2)}
+.step button{width:38px;height:44px;display:grid;place-items:center;color:var(--accent);font-size:22px;font-weight:500}
+.step .val{flex:1;text-align:center;font-size:21px;font-weight:700;position:relative}
+.step .val.birdie span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 1.75px var(--accent)}
+.step .val.struk{font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.04em}
+.step.empty{background:transparent;box-shadow:inset 0 0 0 1.5px var(--sep)}
+.step.empty button.parbtn{width:100%;font-size:15px;font-weight:600;color:var(--accent);height:44px}
+.strk{flex:none;width:44px;height:30px;border-radius:8px;font-size:11px;font-weight:600;color:var(--text2);background:transparent;box-shadow:inset 0 0 0 1px var(--sep)}
+.strk.on{background:var(--text);color:var(--bg);box-shadow:none}
+
+/* segmented closest picker */
+.seg{display:flex;background:var(--surface2);border-radius:11px;padding:3px;gap:2px}
+.seg button{flex:1;height:40px;border-radius:9px;font-size:14px;font-weight:600;color:var(--text);white-space:nowrap;min-width:0;padding:0 2px}
+.seg button.on{background:var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.seg button.on.b{color:var(--blue)} .seg button.on.o{color:var(--orange)}
+.seg button .sw{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.seg button.b .sw{background:var(--blue)} .seg button.o .sw{background:var(--orange)}
+.hint{font-size:12px;color:var(--text2);margin:6px 4px 0}
+
+/* doubling */
+.dbl{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r);margin:0 16px}
+.dbl.offer{background:var(--orange-soft);color:var(--orange);justify-content:center;font-weight:700;font-size:17px;height:54px;width:calc(100% - 32px)}
+.dbl.offer small{font-weight:500;font-size:13px;opacity:.85}
+.dbl.done{background:var(--surface)}
+.dbl.done .x{font:800 22px/1 var(--display);color:var(--orange);width:44px;text-align:center}
+.dbl.done .grow{flex:1;font-size:15px}
+.dbl.done .grow .s{font-size:13px;color:var(--text2)}
+.dbl.done button{color:var(--accent);font-weight:600;font-size:15px;padding:8px}
+
+/* result panel */
+.res{background:var(--surface);border-radius:var(--r);margin:0 16px;overflow:hidden}
+.res-h{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 4px}
+.res-h .ttl{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text2)}
+.sweep{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--on-accent);background:var(--accent);border-radius:6px;padding:3px 8px}
+.crow{display:flex;align-items:center;gap:10px;padding:9px 14px;font-size:15px}
+.crow .cn{flex:1}
+.crow .cd{font-size:13px;color:var(--text2)}
+.res-f{display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px 14px;margin-top:4px;border-top:.5px solid var(--sep)}
+.res-f .lbl{font-size:12px;color:var(--text2)}
+.res-f .val{font:700 22px/1.15 var(--display);letter-spacing:-.01em}
+.res-f .math{font-size:12px;color:var(--text2)}
+.res-f .r{text-align:right}
+.res.pending{padding:18px 16px;text-align:center;color:var(--text2);font-size:14px}
+
+/* hole toolbar */
+.holenav{display:flex;justify-content:space-between;align-items:center;font-size:16px}
+.holenav button{display:flex;align-items:center;gap:4px;color:var(--accent);font-weight:600;padding:8px 4px}
+.holenav .mid{color:var(--text);font-weight:600}
+
+/* scorecard table */
+.sc{width:calc(100% - 16px);margin:0 8px;border-collapse:collapse;font-size:14px}
+.sc th{font-size:11px;font-weight:600;color:var(--text2);padding:6px 0;text-align:center;white-space:nowrap}
+.sc th.pl{font-size:12px}
+.sc th.pl.b{color:var(--blue)} .sc th.pl.o{color:var(--orange)}
+.sc td{text-align:center;padding:0;height:31px;border-top:.5px solid var(--sep)}
+.sc td.h{font-weight:700;width:26px}
+.sc td.par{color:var(--text2);width:24px}
+.sc td.s{width:40px}
+.sc td.s b{font-weight:600;display:inline-grid;place-items:center;min-width:22px;height:22px}
+.sc td.s b.bd{border-radius:50%;box-shadow:0 0 0 1.5px var(--accent)}
+.sc td.s sub{font-size:10px;color:var(--text3);vertical-align:0;margin-left:3px}
+.sc td.w{width:44px}
+.wd{display:inline-flex;gap:3px}
+.wd i{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--text3)}
+.wd i.b{background:var(--blue);box-shadow:none} .wd i.o{background:var(--orange);box-shadow:none}
+.sc td.m{width:34px;font-size:12px;color:var(--text2)}
+.sc td.m.called{color:var(--orange);font-weight:700}
+.sc td.m .warn{color:var(--warn);font-size:11px}
+.sc td.r{width:44px;font-weight:700}
+.sc tr.sum td{font-weight:700;background:var(--surface2);border-top:none}
+.sc tr.sum td.h{font-size:11px;font-weight:700;color:var(--text2)}
+.sc tr.sum td.s sub{color:var(--text2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--text2);padding:10px 16px 0}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+
+/* settlement */
+.settle .li .t b{font-weight:600}
+.arrow{color:var(--text3);margin:0 6px}
+.amt{font-weight:700;font-size:17px}
+
+/* form bits (new round) */
+.field{min-width:58px;height:34px;border-radius:9px;background:var(--surface2);display:grid;place-items:center;font-weight:700;font-size:16px;padding:0 10px}
+.slot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.slot.b{background:var(--blue-soft);color:var(--blue)} .slot.o{background:var(--orange-soft);color:var(--orange)}
+.addp{color:var(--accent);font-weight:600}
+.foot{font-size:12.5px;color:var(--text2);margin:8px 32px 0}
+
+/* ===================================================================
+   DIRECTION A — "Klubbhus" (native iOS, calm white, fairway green)
+   =================================================================== */
+.A{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+   --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+   --r:14px;--rb:14px}
+.A.light{--bg:#F2F4F1;--surface:#FFFFFF;--surface2:#EFF2EE;--text:#111713;--text2:#626C66;--text3:#A2AAA5;--sep:rgba(20,40,28,.13);
+  --accent:#1D7A4B;--accent-soft:rgba(29,122,75,.11);--on-accent:#fff;--blue:#1E6CD2;--blue-soft:rgba(30,108,210,.10);
+  --orange:#DB6A17;--orange-soft:rgba(219,106,23,.12);--warn:#B7791F;--warn-soft:#FBF3DF;--bar:rgba(242,244,241,.8);--status:#111713}
+.A.dark{--bg:#000000;--surface:#181B19;--surface2:#242826;--text:#F0F4F1;--text2:#9CA6A0;--text3:#5F6863;--sep:rgba(255,255,255,.11);
+  --accent:#36C27C;--accent-soft:rgba(54,194,124,.15);--on-accent:#03160B;--blue:#4E9BFF;--blue-soft:rgba(78,155,255,.16);
+  --orange:#FF9244;--orange-soft:rgba(255,146,68,.16);--warn:#F2B84B;--warn-soft:rgba(242,184,75,.13);--bar:rgba(0,0,0,.74);--status:#fff}
+.A .hstat{display:grid;grid-template-columns:1.2fr .6fr 1.15fr;background:var(--surface);border-radius:var(--r);margin:14px 16px 0}
+.A .hstat>div{padding:10px 12px}
+.A .hstat>div+div{border-left:.5px solid var(--sep)}
+.A .hstat .l{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.A .hstat .v{font-size:17px;font-weight:700;margin-top:1px;white-space:nowrap}
+.A .holehead{display:flex;align-items:flex-end;justify-content:space-between;padding:0 16px}
+.A .holehead .sub{margin-top:2px}
+.A .flag{width:46px;height:46px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.A .cont{padding:16px}
+.A .cont .lbl{font-size:12px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.A .cont .ttl{font:700 22px/1.2 var(--display);letter-spacing:-.01em;margin-top:4px}
+.A .cont .row{display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap}
+.A .sum-hero{text-align:center;padding:26px 16px 22px}
+.A .sum-hero .k{font-size:13px;color:var(--text2)}
+.A .sum-hero .w{font:800 44px/1.05 var(--display);letter-spacing:-.03em;color:var(--blue);margin-top:10px}
+.A .sum-hero .m{font-size:19px;font-weight:600;margin-top:6px}
+.A .sum-hero .ppl{font-size:14px;color:var(--text2);margin-top:4px}
+
+/* ===================================================================
+   DIRECTION B — "Scorekort" (printed card, paper, hairlines, serif)
+   =================================================================== */
+.B{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+   --display:ui-serif,"New York","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+   --r:4px;--rb:6px}
+.B.light{--bg:#F4EFE3;--surface:#FBF8F0;--surface2:#ECE5D4;--text:#1E291D;--text2:#6C6754;--text3:#A69F88;--sep:#D6CBB2;
+  --accent:#2C5935;--accent-soft:rgba(44,89,53,.09);--on-accent:#FBF8F0;--blue:#284C8F;--blue-soft:rgba(40,76,143,.09);
+  --orange:#B9531A;--orange-soft:rgba(185,83,26,.10);--warn:#9C6A12;--warn-soft:rgba(156,106,18,.09);--bar:rgba(244,239,227,.88);--status:#1E291D}
+.B.dark{--bg:#121611;--surface:#181D17;--surface2:#222920;--text:#ECE6D5;--text2:#A8A28D;--text3:#6E6A5A;--sep:#323A2F;
+  --accent:#9DC994;--accent-soft:rgba(157,201,148,.12);--on-accent:#121611;--blue:#93B3F2;--blue-soft:rgba(147,179,242,.12);
+  --orange:#F09C62;--orange-soft:rgba(240,156,98,.13);--warn:#E2B65C;--warn-soft:rgba(226,182,92,.10);--bar:rgba(18,22,17,.88);--status:#ECE6D5}
+.B .big-title{font-weight:600;letter-spacing:-.01em;font-size:36px}
+.B .sec-label{font-size:11px;letter-spacing:.14em;font-weight:600}
+.B .list,.B .card,.B .prows,.B .res,.B .dbl.done{background:transparent;border-radius:0;border-top:1px solid var(--text);border-bottom:1px solid var(--sep)}
+.B .li+.li::before{left:0;border-top:1px solid var(--sep)}
+.B .li.icon+.li.icon::before{left:0}
+.B .list,.B .card,.B .res{margin:0 16px}
+.B .li{padding:10px 2px}
+.B .ico{background:transparent;width:22px;color:var(--text2)}
+.B .btn{border-radius:var(--rb);letter-spacing:.01em}
+.B .btn.secondary{background:transparent;box-shadow:inset 0 0 0 1px var(--text);color:var(--text)}
+.B .pill{border-radius:3px;height:22px;padding:0 7px}
+.B .team-h{font-size:11px;letter-spacing:.14em;margin:0 0 4px}
+.B .prow{padding:9px 0;min-height:60px}
+.B .prow+.prow::before{left:0;border-top:1px solid var(--sep)}
+.B .pn .nm{font-family:var(--display);font-size:19px;font-weight:600}
+.B .step{background:transparent;border-radius:0;box-shadow:inset 0 0 0 1px var(--sep)}
+.B .step button{color:var(--text)}
+.B .step .val{font-family:var(--display);font-size:23px;height:44px;display:grid;place-items:center;border-left:1px solid var(--sep);border-right:1px solid var(--sep)}
+.B .step .val.birdie span{box-shadow:0 0 0 1.5px var(--text);width:32px;height:32px}
+.B .step.empty{box-shadow:inset 0 0 0 1px var(--sep);background:repeating-linear-gradient(-45deg,transparent 0 6px,var(--accent-soft) 6px 7px)}
+.B .pts b{font-family:var(--display);font-size:22px}
+.B .strk{border-radius:3px}
+.B .bird{background:transparent;box-shadow:inset 0 0 0 1px var(--accent);border-radius:3px}
+.B .seg{background:transparent;padding:0;gap:0;border-radius:0;box-shadow:inset 0 0 0 1px var(--sep)}
+.B .seg button{border-radius:0;height:42px}
+.B .seg button+button{border-left:1px solid var(--sep)}
+.B .seg button.on{background:var(--text);color:var(--bg)!important;box-shadow:none}
+.B .seg button.on .sw{background:var(--bg)}
+.B .dbl.offer{border-radius:var(--rb);background:transparent;box-shadow:inset 0 0 0 1.5px var(--orange)}
+.B .dbl.done{padding:12px 0}
+.B .dbl.done .x{font-family:var(--display)}
+.B .res-h{padding:12px 0 4px}
+.B .crow{padding:8px 0}
+.B .crow+.crow{border-top:1px dotted var(--sep)}
+.B .res-f{padding:12px 0 14px;border-top:1px solid var(--sep)}
+.B .res-f .val{font-family:var(--display);font-weight:600}
+.B .sweep{border-radius:2px;background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.B .sc{width:calc(100% - 32px);margin:0 16px;border-top:1px solid var(--text);border-bottom:1px solid var(--text)}
+.B .sc td{border-top:1px solid var(--sep)}
+.B .sc td.s+td.s, .B .sc td.s:first-of-type{border-left:1px solid var(--sep)}
+.B .sc td.h{font-family:var(--display)}
+.B .sc td.s b{font-family:var(--display);font-size:16px}
+.B .sc td.s b.bd{box-shadow:0 0 0 1.25px var(--text)}
+.B .sc tr.sum td{background:transparent;border-top:1px solid var(--text)}
+.B .field{background:transparent;border-radius:0;box-shadow:inset 0 0 0 1px var(--sep);font-family:var(--display);font-size:18px}
+.B .slot{border-radius:2px}
+.B .banner{border-radius:0;background:transparent;border-top:1px solid var(--warn);border-bottom:1px solid var(--warn);padding:12px 2px;margin:0 16px}
+.B .masthead{text-align:center;padding:18px 16px 14px}
+.B .masthead .k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text2)}
+.B .masthead h1{font:600 44px/1 var(--display);letter-spacing:-.01em;margin:8px 0 6px}
+.B .masthead .rule{height:0;border-top:1px solid var(--text);border-bottom:1px solid var(--text);height:4px;margin:12px 0 0}
+.B .holehead{padding:6px 16px 0;display:grid;grid-template-columns:1fr auto auto;align-items:end;gap:0}
+.B .holehead .hn .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--text2)}
+.B .holehead .hn .n{font:600 64px/0.9 var(--display);letter-spacing:-.02em}
+.B .holehead .box{border:1px solid var(--sep);border-left:none;padding:6px 12px;text-align:center;min-width:64px}
+.B .holehead .box:first-of-type{border-left:1px solid var(--sep)}
+.B .holehead .box .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text2)}
+.B .holehead .box .v{font:600 24px/1.1 var(--display)}
+.B .hline{margin:12px 16px 0;padding:9px 0;border-top:1px solid var(--text);border-bottom:1px solid var(--sep);display:flex;justify-content:space-between;font-size:14px;gap:8px}
+.B .hline b{font-weight:700}
+.B .cont{padding:14px 2px}
+.B .cont .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text2)}
+.B .cont .ttl{font:600 26px/1.15 var(--display);margin-top:6px}
+.B .cont .row{display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap}
+.B .sum-hero{text-align:center;padding:22px 16px 20px}
+.B .sum-hero .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--text2)}
+.B .sum-hero .w{font:600 52px/1 var(--display);color:var(--blue);margin-top:14px;letter-spacing:-.015em}
+.B .sum-hero .m{font:italic 400 20px/1.3 var(--display);margin-top:8px}
+.B .sum-hero .ppl{font-size:14px;color:var(--text2);margin-top:4px}
+.B .navrow .nav-title{font-family:var(--display);font-size:18px}
+.B .holenav .mid{font-family:var(--display)}
+
+/* ===================================================================
+   DIRECTION C — "Fairway" (the hole as hero: mown green, white sheet)
+   =================================================================== */
+.C{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+   --display:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+   --r:18px;--rb:26px}
+.C.light{--bg:#EDF2EE;--surface:#FFFFFF;--surface2:#EEF3EF;--text:#0C1911;--text2:#56665C;--text3:#98A69D;--sep:rgba(12,40,24,.10);
+  --accent:#0E6A3E;--accent-soft:rgba(14,106,62,.10);--on-accent:#fff;--blue:#1B6BDB;--blue-soft:rgba(27,107,219,.10);
+  --orange:#E5701C;--orange-soft:rgba(229,112,28,.12);--warn:#B7791F;--warn-soft:#FBF1DC;--bar:rgba(237,242,238,.8);--status:#0C1911;
+  --hero:#0F5A37;--hero-2:#12663F;--hero-text:#FFFFFF;--hero-text2:rgba(255,255,255,.72);--hero-chip:rgba(255,255,255,.14)}
+.C.dark{--bg:#080D0A;--surface:#131A16;--surface2:#1B241F;--text:#E9F2EC;--text2:#98A89F;--text3:#5D6B63;--sep:rgba(255,255,255,.08);
+  --accent:#40CC84;--accent-soft:rgba(64,204,132,.14);--on-accent:#04160C;--blue:#5CA3FF;--blue-soft:rgba(92,163,255,.15);
+  --orange:#FF9A4C;--orange-soft:rgba(255,154,76,.15);--warn:#F2B84B;--warn-soft:rgba(242,184,75,.12);--bar:rgba(8,13,10,.76);--status:#E9F2EC;
+  --hero:#0C3322;--hero-2:#0E3A27;--hero-text:#E9F2EC;--hero-text2:rgba(233,242,236,.66);--hero-chip:rgba(255,255,255,.09)}
+.C .hero{position:relative;margin-top:-50px;padding:62px 20px 46px;color:var(--hero-text);
+  background:repeating-linear-gradient(90deg,var(--hero) 0 46px,var(--hero-2) 46px 92px)}
+.C .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 40%);pointer-events:none}
+.C .hero>*{position:relative;z-index:1}
+.C .sheet{position:relative;margin-top:-26px;border-radius:26px 26px 0 0;background:var(--bg);padding-top:20px;z-index:2}
+.C .hero .navrow{margin:0 -12px;color:var(--hero-text)}
+.C .hero .navrow button{color:var(--hero-text)}
+.C .hero .navrow .nav-title{color:var(--hero-text)}
+.C .hero .k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--hero-text2)}
+.C .hn-row{display:flex;align-items:flex-end;justify-content:space-between;margin-top:4px}
+.C .hn{font:800 96px/.86 var(--display);letter-spacing:-.04em}
+.C .hmeta{text-align:right;padding-bottom:6px}
+.C .hmeta .v{font:700 22px/1.1 var(--display)}
+.C .hmeta .s{font-size:14px;color:var(--hero-text2)}
+.C .hchips{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.C .hchip{height:30px;border-radius:15px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;background:var(--hero-chip);font-size:14px;font-weight:600;white-space:nowrap}
+.C .hchip .sw{width:8px;height:8px;border-radius:50%}
+.C .flagmark{position:absolute;right:20px;top:58px;opacity:.9}
+.C .card,.C .list,.C .prows,.C .res,.C .dbl.done{box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px -10px rgba(10,40,25,.18)}
+.C.dark .card,.C.dark .list,.C.dark .prows,.C.dark .res,.C.dark .dbl.done{box-shadow:none}
+.C .btn{border-radius:var(--rb)}
+.C .step{border-radius:22px}
+.C .step.empty{border-radius:22px}
+.C .seg{border-radius:22px}
+.C .seg button{border-radius:19px}
+.C .dbl.offer{border-radius:26px}
+.C .strk{border-radius:15px}
+.C .ico{border-radius:50%}
+.C .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 16px}
+.C .tile{background:var(--surface);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px;font-weight:600;font-size:15px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px -10px rgba(10,40,25,.18)}
+.C.dark .tile{box-shadow:none}
+.C .cont{background:rgba(255,255,255,.1);border-radius:20px;padding:16px;margin-top:18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.C .cont .lbl{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--hero-text2)}
+.C .cont .ttl{font:700 24px/1.15 var(--display);margin-top:4px}
+.C .cont .row{display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap}
+.C .cont .btn{background:var(--hero-text);color:var(--hero)}
+.C.dark .cont .btn{background:var(--accent);color:var(--on-accent)}
+.C .hero h1{font:800 40px/1 var(--display);letter-spacing:-.03em;margin-top:6px}
+.C .sum-w{font:800 56px/1 var(--display);letter-spacing:-.035em;margin-top:10px}
+.C .sum-m{font-size:20px;font-weight:600;margin-top:8px}
+.C .sum-p{font-size:14px;color:var(--hero-text2);margin-top:4px}
+.C .statusbar.on-hero{color:var(--hero-text)}
+
+/* ===================================================================
+   WIDE (PC) LAYOUT
+   =================================================================== */
+.win{width:1240px;height:800px;border-radius:14px;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--font);
+  font-size:16px;line-height:1.35;box-shadow:0 30px 70px -24px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.18);display:flex;flex-direction:column;
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;flex:none}
+.win button{font-family:inherit;color:inherit}
+.win-bar{height:38px;display:flex;align-items:center;padding:0 14px;gap:8px;background:var(--surface2);border-bottom:.5px solid var(--sep);font-size:13px;color:var(--text2)}
+.win-bar .d{width:12px;height:12px;border-radius:50%;background:var(--text3);opacity:.5}
+.win-bar .t{margin:0 auto;font-weight:600}
+.win-body{flex:1;display:flex;min-height:0}
+.side{width:230px;flex:none;padding:18px 12px;border-right:.5px solid var(--sep);background:var(--side)}
+.side .app{font:700 22px/1 var(--display);letter-spacing:-.02em;padding:4px 10px 18px}
+.side .it{display:flex;align-items:center;gap:10px;height:38px;padding:0 10px;border-radius:9px;font-size:15px;color:var(--text)}
+.side .it svg{color:var(--accent)}
+.side .it.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.side .gap{height:14px}
+.win-main{flex:1;display:flex;min-width:0}
+.col-hole{width:430px;flex:none;overflow-y:auto;padding:18px 0 24px;border-right:.5px solid var(--sep);scrollbar-width:thin}
+.col-card{flex:1;overflow-y:auto;padding:18px 8px 24px;min-width:0}
+.col-card .sc{font-size:14.5px}
+.col-card .sc td{height:30px}
+.A .side,.C .side{--side:var(--surface2)}
+.B .side{--side:var(--surface)}
+.C .win .hero{margin-top:-18px;padding-top:24px}
+.win .holenav{margin:16px 16px 0;padding-top:12px;border-top:.5px solid var(--sep)}
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <h1>Umbriago — three design directions</h1>
+  <p>Step 2 mockups. Each direction shows the same five screens (Hem, Ny runda, Hål, Scorekort, Slutresultat) at iPhone size, in light and dark. All data is sample data: Kungsbacka GK and the example round from SPEC §9, with invented names (Anna &amp; Björn = Blå, Cilla &amp; David = Orange). The hole screen is <b>hole 13</b>, the round's most dramatic hole: Orange doubles and wins all four contests.</p>
+  <p><b>Try it:</b> on every Hål screen you can tap the − / + buttons, “Stryk”, the Närmast hål names and Dubbla / Ångra. The scores and the result panel recalculate live with the real rules. “Empty hole 13” clears the hole so you can see the empty state (first tap = par).</p>
+</header>
+
+<div class="controls">
+  <div class="grp"><a href="#dir-A">A · Klubbhus</a><a href="#dir-B">B · Scorekort</a><a href="#dir-C">C · Fairway</a><a href="#wide">PC layout</a></div>
+  <div class="grp">Show <span class="seg-c" id="modeSeg"><button data-mode="both" aria-pressed="true">Light + dark</button><button data-mode="light" aria-pressed="false">Light</button><button data-mode="dark" aria-pressed="false">Dark</button></span></div>
+  <div class="grp">Size <span class="seg-c" id="zoomSeg"><button data-z="1" aria-pressed="true">100%</button><button data-z=".8" aria-pressed="false">80%</button><button data-z=".6" aria-pressed="false">60%</button></span></div>
+  <div class="grp"><button class="reset" id="emptyBtn">Empty hole 13</button><button class="reset" id="resetBtn">Reset to example</button></div>
+</div>
+
+<main id="root"></main>
+
+<script>
+/* ===================================================================
+   SAMPLE DATA — Kungsbacka GK + example round (SPEC §6, §9)
+   =================================================================== */
+const PAR=[3,4,5,4,4,5,3,4,4,4,4,5,3,4,4,5,4,3];
+const IDX=[15,7,11,17,1,9,13,3,5,6,2,12,16,10,18,4,8,14];
+const PL=[{n:'Anna',t:'b',slag:17,slot:1},{n:'Björn',t:'b',slag:7,slot:2},{n:'Cilla',t:'o',slag:23,slot:1},{n:'David',t:'o',slag:4,slot:2}];
+const ST=[[3,3,4,3],[4,4,5,4],[5,5,5,5],[7,5,4,4],[4,5,5,4],[6,5,6,4],[4,4,3,3],[6,3,6,4],[5,4,7,4],[6,4,7,5],[6,4,5,5],[5,5,6,5],[4,3,4,2],[5,6,4,4],[4,6,9,4],[6,5,7,5],[5,3,6,4],[4,2,5,3]];
+const CL=[1,1,0,2,1,3,1,1,1,1,2,0,3,2,0,2,0,1];
+const DBL={7:'o',13:'o'};
+const STAKE=5, DATE='15 dec 2026', COURSE='Kungsbacka GK';
+const HOLE=13, H=HOLE-1;
+
+/* ---------- rules (SPEC §5) ---------- */
+function received(S,i){ if(S>=0) return Math.floor(S/18)+(i<=S%18?1:0); const P=-S; return -(Math.floor(P/18)+(i>18-(P%18)?1:0)); }
+function holeCalc(h,strokes,closest,mult){
+  const par=PAR[h], rec=PL.map(p=>received(p.slag,IDX[h]));
+  const pts=strokes.map((s,k)=>s==null?null:s==='struken'?0:Math.max(0,2+par+rec[k]-s));
+  const bird=strokes.map(s=>typeof s==='number'&&s<=par-1);
+  const complete=strokes.every(s=>s!=null)&&closest!=null;
+  const out={rec,pts,bird,complete,mult};
+  if(!complete) return out;
+  const mx=Math.max(...pts), topK=pts.map((v,k)=>v===mx?k:-1).filter(k=>k>=0), topT=new Set(topK.map(k=>PL[k].t));
+  const tb=pts[0]+pts[1], to=pts[2]+pts[3];
+  const bK=bird.map((v,k)=>v?k:-1).filter(k=>k>=0), bT=new Set(bK.map(k=>PL[k].t));
+  out.c=[
+    {name:'Bästa individuella poäng',w:topT.size===1?[...topT][0]:null,d:topT.size===1?topK.map(k=>PL[k].n).join(' & ')+' · '+mx+' p':'Delad · '+mx+' p'},
+    {name:'Bästa lagpoäng',w:tb>to?'b':to>tb?'o':null,d:tb+'–'+to},
+    {name:'Närmast hål',w:closest==='ingen'?null:PL[closest].t,d:closest==='ingen'?'Ingen':PL[closest].n},
+    {name:'Birdie',w:bT.size===1?[...bT][0]:null,d:bK.length?(bT.size>1?'Tar ut varandra':bK.map(k=>PL[k].n).join(' & ')):'Ingen'}
+  ];
+  const b=out.c.filter(c=>c.w==='b').length, o=out.c.filter(c=>c.w==='o').length;
+  out.diff=b-o; out.sweep=(b===4||o===4); out.value=out.diff*mult*(out.sweep?2:1);
+  return out;
+}
+function roundCalc(){
+  let run=0, mult=1; const rows=[];
+  for(let h=0;h<18;h++){
+    let warn=false;
+    if(DBL[h+1]){ const t=DBL[h+1]; const behind=t==='o'?run>0:run<0; if(!behind) warn=true; mult*=2; }
+    const r=holeCalc(h,ST[h],CL[h],mult); run+=r.value;
+    rows.push({...r,h,mult,run,called:DBL[h+1]||null,warn});
+  }
+  return rows;
+}
+const R=roundCalc();
+const RUN_BEFORE=R[H-1].run;               // +14 → Blå 14 upp
+const MULT_BEFORE=R[H-1].mult;              // ×2 (Orange doubled on hole 7)
+
+/* ---------- formatting ---------- */
+const TN={b:'Blå',o:'Orange'};
+const score=s=>s>0?'Blå '+s+' upp':s<0?'Orange '+(-s)+' upp':'Lika';
+const scoreT=s=>s>0?'b':s<0?'o':'n';
+const pill=(t,txt)=>`<span class="pill ${t||'n'}">${t?'<span class="sw"></span>':''}${txt}</span>`;
+const dots=n=>n>0?`<span class="dotrow">${'<i></i>'.repeat(n)}</span>`:'';
+
+/* ---------- icons ---------- */
+const I={
+  chevR:'<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg>',
+  chevL:'<svg width="11" height="18" viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5L2 9l7.5 7.5"/></svg>',
+  flag:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V3"/><path d="M6 4l11 3.5L6 11"/><ellipse cx="9" cy="21" rx="6" ry="1.2"/></svg>',
+  flagBig:'<svg width="54" height="70" viewBox="0 0 54 70" fill="none"><path d="M14 66V6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M15 7l26 9-26 10z" fill="currentColor" opacity=".9"/><ellipse cx="18" cy="66" rx="16" ry="3" fill="currentColor" opacity=".25"/></svg>',
+  people:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.6c2.3.2 4 1.8 4.6 4.6"/></svg>',
+  map:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V4"/><path d="M7 5l9 3-9 3"/><path d="M3 20h18"/></svg>',
+  clock:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  book:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg>',
+  backup:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4-1.5A4.5 4.5 0 0 0 7 18z"/><path d="M12 15v-5m-2.2 2.2L12 10l2.2 2.2"/></svg>',
+  home:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V20H4z"/></svg>',
+  plus:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  card:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M9 9.5v10M14.5 9.5v10"/></svg>',
+  warn:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.5v.01"/></svg>',
+  cal:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  status:'<svg width="70" height="13" viewBox="0 0 70 13" fill="currentColor"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M30 3.2a10 10 0 0 1 13 0l-1.4 1.5a8 8 0 0 0-10.2 0zM32.6 6.1a6 6 0 0 1 7.8 0L39 7.6a4 4 0 0 0-5 0zM36.5 12.2l-2-2.1a3 3 0 0 1 4 0z"/><rect x="47.5" y=".5" width="20" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="49.5" y="2.5" width="14" height="8" rx="2"/><rect x="68.5" y="4.5" width="1.5" height="4" rx=".7" opacity=".45"/></svg>'
+};
+
+/* ===================================================================
+   SCREENS
+   =================================================================== */
+function phone(dir,mode,inner,{toolbar='',heroTop=false}={}){
+  return `<div class="phone ${dir} ${mode}"><div class="screen">
+    <div class="statusbar ${heroTop?'on-hero':'glass'}"><span>9:41</span><span>${I.status}</span></div><div class="island"></div>
+    <div class="content ${toolbar?'has-bar':''}">${inner}</div>
+    ${toolbar?`<div class="toolbar">${toolbar}</div>`:''}
+    <div class="homebar"></div></div></div>`;
+}
+
+/* ---------- Hem ---------- */
+function homeScreen(dir){
+  const after13=R[H].run;
+  const recent=[['8 nov','Blå vann med 12','b'],['25 okt','Orange vann med 6','o'],['11 okt','Lika','n']];
+  const recentList=`<div class="sec-label">Senaste rundor</div><div class="list">${recent.map(r=>`
+     <div class="li"><div class="grow"><div class="t">${COURSE}</div><div class="s">${r[0]} 2026</div></div>${pill(r[2]==='n'?null:r[2],r[1])}<span class="chev">${I.chevR}</span></div>`).join('')}</div>`;
+  const menu=[['Spelare',I.people],['Banor',I.map],['Historik',I.clock],['Regler',I.book],['Säkerhetskopia',I.backup]];
+  const banner=`<div class="banner"><span class="bi">${I.warn}</span><div class="bt"><b>Dags att säkerhetskopiera</b>Senaste säkerhetskopian är 21 dagar gammal.<br><span class="bl">Säkerhetskopiera nu</span></div></div>`;
+  const contInner=`<div class="lbl">Pågående runda</div><div class="ttl">${COURSE} · Hål 14</div>
+      <div class="row">${dir==='C'?`<span class="hchip"><span class="sw" style="background:var(--orange)"></span>${score(after13)}</span><span class="hchip">×4</span>`:pill(scoreT(after13),score(after13))+pill(null,'×4')}</div>
+      <button class="btn primary">Fortsätt runda</button>`;
+  if(dir==='C'){
+    return `<div class="hero"><div class="k">${DATE}</div><h1>Umbriago</h1><div class="flagmark">${I.flagBig}</div>
+      <div class="cont">${contInner}</div></div>
+      <div class="sheet">
+        <div class="pad"><button class="btn secondary">${I.plus} Ny runda</button></div>
+        <div class="sec">${banner}</div>
+        <div class="sec">${recentList}</div>
+        <div class="sec"><div class="tiles">${menu.map(m=>`<div class="tile"><span class="ico">${m[1]}</span>${m[0]}</div>`).join('')}</div></div>
+      </div>`;
+  }
+  const head=dir==='B'
+    ? `<div class="masthead"><div class="k">${COURSE} · Säsong 2026</div><h1>Umbriago</h1><div class="rule"></div></div>`
+    : `<div style="height:44px"></div><div class="big-title">Umbriago</div>`;
+  return `${head}
+    <div class="sec" style="margin-top:${dir==='B'?6:16}px">${banner}</div>
+    <div class="sec"><div class="card cont">${contInner}</div></div>
+    <div class="sec pad"><button class="btn secondary">${I.plus} Ny runda</button></div>
+    <div class="sec">${recentList}</div>
+    <div class="sec"><div class="list">${menu.map(m=>`<div class="li icon"><span class="ico">${m[1]}</span><div class="grow t">${m[0]}</div><span class="chev">${I.chevR}</span></div>`).join('')}</div></div>`;
+}
+
+/* ---------- Ny runda ---------- */
+function newRoundScreen(dir){
+  const teamBlock=t=>`<div class="sec-label ${t}-c">${TN[t]}</div><div class="list">${PL.filter(p=>p.t===t).map(p=>`
+    <div class="li"><span class="slot ${t}">${p.slot}</span><div class="grow t">${p.n}</div><span class="s" style="font-size:13px;color:var(--text2)">Slag</span><span class="field">${p.slag}</span></div>`).join('')}</div>`;
+  const nav=`<div class="navrow"><button>Avbryt</button><span class="nav-title">Ny runda</span><span style="width:60px"></span></div>`;
+  const body=`
+    <div class="sec" style="margin-top:12px"><div class="list">
+      <div class="li icon"><span class="ico">${I.map}</span><div class="grow"><div class="t">${COURSE}</div><div class="s">Par 71 · 18 hål</div></div><span class="chev">${I.chevR}</span></div>
+      <div class="li icon"><span class="ico">${I.cal}</span><div class="grow t">Datum</div><span class="v">Idag, ${DATE}</span></div>
+    </div></div>
+    <div class="sec">${teamBlock('b')}</div>
+    <div class="sec">${teamBlock('o')}</div>
+    <div class="list" style="margin-top:10px"><div class="li"><span class="addp">${I.plus}</span><div class="grow addp">Välj eller lägg till spelare</div></div></div>
+    <div class="foot">Slag är förifyllt från förra rundan på banan. Blå 1 gör upp mot Orange 1 och Blå 2 mot Orange 2.</div>
+    <div class="sec"><div class="sec-label">Insats</div><div class="list"><div class="li"><div class="grow t">Kr per punkt</div><span class="field">5 kr</span></div></div>
+    <div class="foot">Valfritt. Lämna tomt för att spela utan pengar.</div></div>`;
+  return nav+(dir==='B'?`<div class="big-title" style="font-size:30px;padding-top:0">Ny runda</div>`:'')+body;
+}
+
+/* ---------- Hål (main screen) ---------- */
+function holeBody(dir,st){
+  const mult=st.doubled?MULT_BEFORE*2:MULT_BEFORE;
+  const c=holeCalc(H,st.strokes,st.closest,mult);
+  const par=PAR[H];
+  const teeT=scoreT(RUN_BEFORE);
+  const tee=teeT==='n'?'Valfri ordning':TN[teeT]+' slår ut först';
+
+  let head;
+  if(dir==='A'){
+    head=`<div class="navrow"><button>${I.chevL}<span style="margin-left:6px">Hem</span></button><span class="nav-title" style="font-size:15px;color:var(--text2);font-weight:500">${COURSE}</span><button>Scorekort</button></div>
+      <div class="holehead"><div><div class="big-title" style="padding:0">Hål ${HOLE}</div><div class="sub">Par ${par} · Index ${IDX[H]}</div></div><div class="flag">${I.flag}</div></div>
+      <div class="hstat"><div><div class="l">Ställning</div><div class="v ${teeT}-c">${score(RUN_BEFORE)}</div></div><div><div class="l">Insats</div><div class="v">×${mult}</div></div><div><div class="l">Slår ut först</div><div class="v ${teeT}-c">${teeT==='n'?'Valfritt':TN[teeT]}</div></div></div>`;
+  }else if(dir==='B'){
+    head=`<div class="navrow"><button>${I.chevL}<span style="margin-left:6px">Hem</span></button><span class="nav-title">${COURSE}</span><button>Scorekort</button></div>
+      <div class="holehead"><div class="hn"><div class="k">Hål</div><div class="n">${HOLE}</div></div><div class="box"><div class="k">Par</div><div class="v">${par}</div></div><div class="box"><div class="k">Index</div><div class="v">${IDX[H]}</div></div></div>
+      <div class="hline"><span class="${teeT}-c"><b>${score(RUN_BEFORE)}</b></span><span>Insats <b>×${mult}</b></span><span>${tee}</span></div>`;
+  }else{
+    head=`<div class="hero"><div class="navrow"><button>${I.chevL}<span style="margin-left:6px">Hem</span></button><span class="nav-title" style="font-size:15px;font-weight:500;opacity:.8">${COURSE}</span><button>Scorekort</button></div>
+      <div class="k" style="margin-top:6px">Hål</div>
+      <div class="hn-row"><div class="hn">${HOLE}</div><div class="hmeta"><div class="v">Par ${par}</div><div class="s">Index ${IDX[H]}</div></div></div>
+      <div class="hchips"><span class="hchip"><span class="sw" style="background:var(--${teeT==='b'?'blue':'orange'})"></span>${score(RUN_BEFORE)}</span><span class="hchip">×${mult}</span><span class="hchip">${I.flag.replace('width="22" height="22"','width="15" height="15"')} ${tee}</span></div></div><div class="sheet" style="padding-top:18px">`;
+  }
+
+  const row=k=>{
+    const p=PL[k], s=st.strokes[k], pts=c.pts[k], isB=c.bird[k];
+    let step;
+    if(s==null) step=`<div class="step empty"><button class="parbtn" data-act="par" data-p="${k}">Par ${par}</button></div>`;
+    else step=`<div class="step"><button data-act="dec" data-p="${k}" aria-label="Minus">−</button><div class="val ${s==='struken'?'struk':isB?'birdie':''}">${s==='struken'?'Struken':`<span>${s}</span>`}</div><button data-act="inc" data-p="${k}" aria-label="Plus">+</button></div>`;
+    const extra=c.rec[k];
+    return `<div class="prow"><div class="pn"><div class="nm">${p.n}${dots(extra)}</div><div class="meta">${extra>0?'+'+extra+' slag':extra<0?extra+' slag':''}${isB?'<span class="bird">Birdie</span>':''}${extra===0&&!isB?'&nbsp;':''}</div></div>
+      <div class="pts"><b>${pts==null?'–':pts}</b><span>poäng</span></div>${step}
+      <button class="strk ${s==='struken'?'on':''}" data-act="strk" data-p="${k}">Stryk</button></div>`;
+  };
+  const teamTot=t=>{const ks=t==='b'?[0,1]:[2,3]; return ks.every(k=>c.pts[k]!=null)?(c.pts[ks[0]]+c.pts[ks[1]])+' p':'';};
+  const teams=['b','o'].map(t=>`<div class="team ${t}"><div class="team-h"><span class="sw"></span>${TN[t]}<span class="tot">${teamTot(t)}</span></div><div class="prows">${(t==='b'?[0,1]:[2,3]).map(row).join('')}</div></div>`).join('');
+
+  const need=par===3?'1 slag':par===4?'2 slag':'3 slag';
+  const closest=`<div class="sec"><div class="sec-label">Närmast hål</div><div class="pad"><div class="seg">${PL.map((p,k)=>`<button class="${p.t} ${st.closest===k?'on':''}" data-act="cl" data-v="${k}"><span class="sw"></span>${p.n}</button>`).join('')}<button class="${st.closest==='ingen'?'on':''}" data-act="cl" data-v="ingen">Ingen</button></div><div class="hint">Bara bollar som nått green på ${need} (par ${par}).</div></div></div>`;
+
+  const behind=RUN_BEFORE>0?'o':RUN_BEFORE<0?'b':null;  // back-nine double still unused on hole 13
+  let dbl='';
+  if(behind){
+    dbl=st.doubled
+      ? `<div class="sec"><div class="dbl done"><span class="x">×${mult}</span><div class="grow">${TN[behind]} har dubblat<div class="s">Gäller från hål ${HOLE} och resten av rundan</div></div><button data-act="undo">Ångra</button></div></div>`
+      : `<div class="sec"><button class="dbl offer" data-act="dbl">${TN[behind]} dubblar <small>×${mult} → ×${mult*2}</small></button></div>`;
+  }
+
+  let res;
+  if(!c.complete){
+    res=`<div class="sec"><div class="res pending">Resultatet visas när alla fyra har slag och Närmast hål är valt.</div></div>`;
+  }else{
+    const vt=c.value>0?'b':c.value<0?'o':'n';
+    const newRun=RUN_BEFORE+c.value;
+    const math=`${Math.abs(c.diff)} ${Math.abs(c.diff)===1?'punkt':'punkter'} × ${mult}${c.sweep?' × 2':''}`;
+    res=`<div class="sec"><div class="res"><div class="res-h"><span class="ttl">Resultat hål ${HOLE}</span>${c.sweep?'<span class="sweep">Alla fyra · dubbelt</span>':''}</div>
+      ${c.c.map(x=>`<div class="crow"><div class="cn">${x.name}<div class="cd">${x.d}</div></div>${x.w?pill(x.w,TN[x.w]):pill(null,'Ingen')}</div>`).join('')}
+      <div class="res-f"><div><div class="lbl">Hålets värde</div><div class="val ${vt}-c">${c.value===0?'0':TN[vt]+' +'+Math.abs(c.value)}</div><div class="math">${c.value===0?'Lika många vinster':math}</div></div>
+      <div class="r"><div class="lbl">Ny ställning</div><div class="val ${scoreT(newRun)}-c">${score(newRun)}</div></div></div></div></div>`;
+  }
+  return head+`<div class="sec" style="margin-top:${dir==='C'?0:20}px">${teams}</div>`+closest+dbl+res+(dir==='C'?'</div>':'');
+}
+const holeBar=`<div class="holenav"><button>${I.chevL} Hål 12</button><span class="mid">${HOLE} av 18</span><button>Hål 14 <span style="transform:scaleX(-1);display:inline-flex">${I.chevL}</span></button></div>`;
+
+/* ---------- Scorekort ---------- */
+function scoreTable(){
+  const tr=r=>{
+    const sc=r.called?'called':'';
+    return `<tr><td class="h">${r.h+1}</td><td class="par">${PAR[r.h]}</td>
+      ${ST[r.h].map((s,k)=>`<td class="s"><b class="${r.bird[k]?'bd':''}">${s}</b><sub>${r.pts[k]}</sub></td>`).join('')}
+      <td class="w"><span class="wd">${r.c.map(c=>`<i class="${c.w||''}"></i>`).join('')}</span></td>
+      <td class="m ${sc}">${r.mult>1?'×'+r.mult:''}${r.warn?' <span class="warn">⚠</span>':''}</td>
+      <td class="r ${scoreT(r.run)}-c">${r.run===0?'<span style="color:var(--text2);font-weight:600;font-size:12px">Lika</span>':Math.abs(r.run)}</td></tr>`;
+  };
+  const sum=(lbl,a,b)=>{const rs=R.slice(a,b); return `<tr class="sum"><td class="h">${lbl}</td><td class="par">${rs.reduce((x,r)=>x+PAR[r.h],0)}</td>
+    ${[0,1,2,3].map(k=>`<td class="s"><b>${rs.reduce((x,r)=>x+ST[r.h][k],0)}</b><sub>${rs.reduce((x,r)=>x+r.pts[k],0)}</sub></td>`).join('')}<td></td><td></td><td></td></tr>`;};
+  return `<table class="sc"><thead><tr><th>Hål</th><th>Par</th>${PL.map(p=>`<th class="pl ${p.t}">${p.n}</th>`).join('')}<th>Vinst</th><th>×</th><th>Ställn.</th></tr></thead>
+    <tbody>${R.slice(0,9).map(tr).join('')}${sum('UT',0,9)}${R.slice(9).map(tr).join('')}${sum('IN',9,18)}${sum('TOT',0,18)}</tbody></table>
+    <div class="legend"><span><span class="wd"><i class="b"></i></span> Blå vann</span><span><span class="wd"><i class="o"></i></span> Orange vann</span><span><span class="wd"><i></i></span> Ingen</span><span>Prickar: individuell · lag · närmast · birdie</span><span>Ring = birdie · liten siffra = poäng</span><span><b class="o-c">×</b> = dubblat här</span><span><span style="color:var(--warn)">⚠</span> dubblingen följer inte regeln efter ändring</span><span>Ställning: blå siffra = Blå leder, orange = Orange leder</span></div>`;
+}
+function scorecardScreen(dir){
+  return `<div class="navrow"><button>${I.chevL}<span style="margin-left:6px">Tillbaka</span></button><span class="nav-title">Scorekort</span><span style="width:70px"></span></div>
+    <div style="padding:0 16px 12px" class="sub">${COURSE} · ${DATE} · <span class="b-c" style="font-weight:600">Blå vann med 34</span></div>
+    ${scoreTable()}`;
+}
+
+/* ---------- Slutresultat ---------- */
+function summaryScreen(dir){
+  const fin=R[17].run, w=scoreT(fin), m=Math.abs(fin), amt=m*STAKE;
+  const winners=PL.filter(p=>p.t===w), losers=PL.filter(p=>p.t!==w);
+  const settle=`<div class="sec-label">Uppgörelse · ${STAKE} kr per punkt</div><div class="list settle">${losers.map(l=>{const wp=winners.find(x=>x.slot===l.slot);
+      return `<div class="li"><div class="grow t"><b class="${l.t}-c">${l.n}</b><span class="arrow">→</span><b class="${wp.t}-c">${wp.n}</b></div><span class="amt">${amt} kr</span></div>`;}).join('')}</div>
+    <div class="foot">${m} punkter × ${STAKE} kr = ${amt} kr. Varje spelare i förlorande laget betalar sin motspelare.</div>`;
+  const rest=`<div class="sec">${settle}</div>
+    <div class="sec"><div class="list"><div class="li icon"><span class="ico">${I.card}</span><div class="grow t">Visa scorekort</div><span class="chev">${I.chevR}</span></div></div></div>
+    <div class="sec pad" style="display:flex;flex-direction:column;gap:10px"><button class="btn secondary">${I.backup} Säkerhetskopiera nu</button><button class="btn primary">Klar</button></div>`;
+  if(dir==='C'){
+    return `<div class="hero" style="padding-bottom:56px"><div class="navrow"><span></span><span class="nav-title">Slutresultat</span><span></span></div>
+      <div class="k" style="margin-top:14px">${COURSE} · ${DATE}</div><div class="sum-w">${TN[w]} vinner</div><div class="sum-m">med ${m} punkter</div><div class="sum-p">${winners.map(p=>p.n).join(' & ')}</div><div class="flagmark" style="top:auto;bottom:52px">${I.flagBig}</div></div>
+      <div class="sheet">${rest.replace('class="sec"','class="sec" style="margin-top:4px"')}</div>`;
+  }
+  return `<div class="navrow"><span></span><span class="nav-title">Slutresultat</span><span></span></div>
+    <div class="sum-hero"><div class="k">${COURSE} · ${DATE}</div><div class="w">${TN[w]} vinner</div><div class="m">med ${m} punkter</div><div class="ppl">${winners.map(p=>p.n).join(' & ')}</div></div>${rest}`;
+}
+
+/* ===================================================================
+   STATE + RENDER
+   =================================================================== */
+const EXAMPLE=()=>({strokes:[...ST[H]],closest:CL[H],doubled:true});
+const EMPTY=()=>({strokes:[null,null,null,null],closest:null,doubled:false});
+const state={};
+const DIRS=[
+  {id:'A',name:'Klubbhus',desc:'Feels like a built-in iPhone app: soft grey background, white rounded cards, one deep fairway green for anything you can tap. Calm, familiar and the most readable in bright sun.'},
+  {id:'B',name:'Scorekort',desc:'Inspired by a printed golf scorecard: warm paper colour, thin ruled lines, classic serif numbers, and birdies circled like with a pencil. Quiet and crafted; dark mode is “ink at night”.'},
+  {id:'C',name:'Fairway',desc:'Each hole gets a big green “fairway” header with faint mown stripes and a huge hole number, with a white sheet of controls sliding over it. The most golf-flavoured and expressive.'}
+];
+const SCREENS=[['home','Hem','Start screen'],['new','Ny runda','New round'],['hole','Hål','Main hole screen (interactive)'],['card','Scorekort','Scorecard'],['sum','Slutresultat','Round summary']];
+
+function renderPhone(dir,mode,scr){
+  const heroTop=dir==='C'&&(scr==='home'||scr==='hole'||scr==='sum');
+  if(scr==='home') return phone(dir,mode,homeScreen(dir),{heroTop});
+  if(scr==='new') return phone(dir,mode,newRoundScreen(dir),{toolbar:'<button class="btn primary">Starta runda</button>'});
+  if(scr==='hole'){ const id=dir+'-'+mode; state[id]=state[id]||EXAMPLE();
+    return `<div data-hole="${id}">`+phone(dir,mode,holeBody(dir,state[id]),{toolbar:holeBar,heroTop})+'</div>'; }
+  if(scr==='card') return phone(dir,mode,scorecardScreen(dir));
+  if(scr==='sum') return phone(dir,mode,summaryScreen(dir),{heroTop});
+}
+function wideWin(dir,mode){
+  const id='W'+dir+'-'+mode; state[id]=state[id]||EXAMPLE();
+  const nav=[['Hem',I.home],['Pågående runda',I.flag.replace('width="22" height="22"','width="18" height="18"'),1],['Ny runda',I.plus],0,['Historik',I.clock],['Spelare',I.people],['Banor',I.map],['Regler',I.book],['Säkerhetskopia',I.backup]];
+  return `<div class="${dir} ${mode}" style="display:contents"><div class="win" data-hole="${id}"><div class="win-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">Umbriago</span></div>
+    <div class="win-body"><nav class="side"><div class="app">Umbriago</div>${nav.map(n=>n===0?'<div class="gap"></div>':`<div class="it ${n[2]?'on':''}">${n[1]}${n[0]}</div>`).join('')}</nav>
+    <div class="win-main"><div class="col-hole">${holeBody(dir,state[id])}${holeBar.replace('class="holenav"','class="holenav"')}</div>
+    <div class="col-card">${scorecardScreen(dir).replace(/<div class="navrow">[\s\S]*?<\/div>/,'<div class="big-title" style="font-size:28px;padding:0 16px 4px">Scorekort</div>')}</div></div></div></div></div>`;
+}
+const WIDE_DIR='C';
+function render(){
+  const root=document.getElementById('root');
+  root.innerHTML=DIRS.map(d=>`<section class="dir" id="dir-${d.id}"><div class="dir-head"><span class="tag">Direction ${d.id}</span><h2>${d.name}</h2>${d.id===WIDE_DIR?'<span class="rec">Chosen</span>':''}<p>${d.desc}</p></div>
+    <div class="screens zoomable">${SCREENS.map(s=>`<div class="pair"><div class="pair-phones">${renderPhone(d.id,'light',s[0])}${renderPhone(d.id,'dark',s[0])}</div><div class="cap"><b>${s[1]}</b> · ${s[2]}</div></div>`).join('')}</div></section>`).join('')
+  +`<section class="dir" id="wide"><div class="dir-head"><span class="tag">PC</span><h2>Wide layout · ${DIRS.find(d=>d.id===WIDE_DIR).name}</h2><p>Windows PC, window ≥ 900 px wide: navigation as a sidebar, the hole screen and the scorecard side by side (SPEC §7). Shown for the chosen direction.</p></div>
+    <div class="wide-wrap zoomable">${wideWin(WIDE_DIR,'light')}${wideWin(WIDE_DIR,'dark')}</div></section>`;
+}
+function rerenderHole(id){
+  const wrap=document.querySelector(`[data-hole="${id}"]`); if(!wrap) return;
+  const sc=wrap.querySelector('.content,.col-hole'); const top=sc?sc.scrollTop:0;
+  const [dir,mode]=id.replace(/^W/,'').split('-');
+  if(id.startsWith('W')){ const tmp=document.createElement('div'); tmp.innerHTML=wideWin(dir,mode); wrap.parentNode.replaceWith(tmp.firstElementChild); }
+  else wrap.outerHTML=`<div data-hole="${id}">`+phone(dir,mode,holeBody(dir,state[id]),{toolbar:holeBar,heroTop:dir==='C'})+'</div>';
+  const n=document.querySelector(`[data-hole="${id}"]`).querySelector('.content,.col-hole'); if(n) n.scrollTop=top;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]'); if(!b) return;
+  const id=b.closest('[data-hole]')?.dataset.hole; if(!id) return;
+  const s=state[id], k=+b.dataset.p, par=PAR[H];
+  switch(b.dataset.act){
+    case 'par': s.strokes[k]=par; break;
+    case 'inc': s.strokes[k]=s.strokes[k]==='struken'?par:Math.min(15,s.strokes[k]+1); break;
+    case 'dec': s.strokes[k]=s.strokes[k]==='struken'?par:Math.max(1,s.strokes[k]-1); break;
+    case 'strk': s.strokes[k]=s.strokes[k]==='struken'?null:'struken'; break;
+    case 'cl': { const v=b.dataset.v==='ingen'?'ingen':+b.dataset.v; s.closest=s.closest===v?null:v; break; }
+    case 'dbl': s.doubled=true; break;
+    case 'undo': s.doubled=false; break;
+  }
+  rerenderHole(id);
+});
+function setAll(fn){ Object.keys(state).forEach(k=>state[k]=fn()); render(); }
+document.getElementById('emptyBtn').onclick=()=>setAll(EMPTY);
+document.getElementById('resetBtn').onclick=()=>setAll(EXAMPLE);
+document.getElementById('modeSeg').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return;
+  document.body.classList.remove('only-light','only-dark'); if(b.dataset.mode!=='both') document.body.classList.add('only-'+b.dataset.mode);
+  [...e.currentTarget.children].forEach(x=>x.setAttribute('aria-pressed',x===b));});
+document.getElementById('zoomSeg').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return;
+  document.documentElement.style.setProperty('--z',b.dataset.z); [...e.currentTarget.children].forEach(x=>x.setAttribute('aria-pressed',x===b));});
+render();
+</script>
+</body>
+</html>

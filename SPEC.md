@@ -2,7 +2,7 @@
 
 Source of truth for the app. Update this file whenever a decision changes.
 
-- **Status:** Step 1 done (design settled through grilling). Next: Step 2, design mockups.
+- **Status:** Step 2 done (mockups made, direction C · Fairway chosen, §11). Next: Step 3, build Stage 1.
 - **Last updated:** 2026-12-15
 
 ---
@@ -44,7 +44,7 @@ The app's language is **Swedish**. This spec is in English, with the Swedish UI 
 ## 3. Process and working rules
 
 1. ✅ Grilling → this `SPEC.md`.
-2. Design mockups in a separate chat: self-contained `design/mockups.html`, 2–3 style directions at iPhone size, light and dark, sample data only. Pick one, then add a **Visual design** section here (§11).
+2. ✅ Design mockups in a separate chat: self-contained `design/mockups.html`, 2–3 style directions at iPhone size, light and dark, sample data only. Pick one, then add a **Visual design** section here (§11).
 3. Build Stage 1 in a new chat, following this spec. Verify in the browser pane, `npm run build` passes, then deploy. Walk through installing on the iPhone.
 4. Later stages: mockups first, then build, each in its own chat.
 
@@ -350,4 +350,74 @@ Also expected: the hole 7 double gets a **warning**, because Orange was ahead af
 
 ## 11. Visual design
 
-*To be added after Step 2 (mockups).*
+Chosen direction: **C · Fairway** (from `design/mockups.html`, which stays in the repo as the visual reference). The idea: each hole gets a deep-green "fairway" header with faint mown stripes and a huge hole number, and the controls sit on a sheet that overlaps it. Everything else is calm and minimal: one green accent, the two team colours, lots of space, no decoration beyond the stripes and a small flag mark.
+
+### 11.1 Colour tokens
+
+CSS custom properties on `:root`, switched by `prefers-color-scheme` (the app follows the phone's light/dark setting; no in-app toggle in Stage 1).
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--bg` | `#EDF2EE` | `#080D0A` | Page background (light grey-green / near-black green) |
+| `--surface` | `#FFFFFF` | `#131A16` | Cards, lists, player rows, result panel |
+| `--surface2` | `#EEF3EF` | `#1B241F` | Stepper, segmented control, inputs, scorecard subtotal rows |
+| `--text` | `#0C1911` | `#E9F2EC` | Main text |
+| `--text2` | `#56665C` | `#98A89F` | Secondary text, labels |
+| `--text3` | `#98A69D` | `#5D6B63` | Chevrons, faint hints, empty dots |
+| `--sep` | `rgba(12,40,24,.10)` | `rgba(255,255,255,.08)` | Hairline separators and outlines |
+| `--accent` | `#0E6A3E` | `#40CC84` | Everything you can tap, birdie ring, "Alla fyra" badge |
+| `--accent-soft` | `rgba(14,106,62,.10)` | `rgba(64,204,132,.14)` | Secondary button fill, icon wells |
+| `--on-accent` | `#FFFFFF` | `#04160C` | Text on accent fills |
+| `--blue` | `#1B6BDB` | `#5CA3FF` | Team Blå |
+| `--blue-soft` | `rgba(27,107,219,.10)` | `rgba(92,163,255,.15)` | Blå pills |
+| `--orange` | `#E5701C` | `#FF9A4C` | Team Orange, the Dubbla button |
+| `--orange-soft` | `rgba(229,112,28,.12)` | `rgba(255,154,76,.15)` | Orange pills, Dubbla button fill |
+| `--warn` | `#B7791F` | `#F2B84B` | Backup banner icon, double-warning mark ⚠ |
+| `--warn-soft` | `#FBF1DC` | `rgba(242,184,75,.12)` | Backup banner fill |
+| `--hero` / `--hero-2` | `#0F5A37` / `#12663F` | `#0C3322` / `#0E3A27` | The two mown-stripe greens of the header |
+| `--hero-text` | `#FFFFFF` | `#E9F2EC` | Text on the header |
+| `--hero-text2` | `rgba(255,255,255,.72)` | `rgba(233,242,236,.66)` | Secondary text on the header |
+| `--hero-chip` | `rgba(255,255,255,.14)` | `rgba(255,255,255,.09)` | Chips on the header (score, ×, tee order) |
+| `--bar` | `rgba(237,242,238,.80)` | `rgba(8,13,10,.76)` | Translucent bottom toolbar and status-bar area |
+
+Rules: the team colours appear **only** for team identity (team headings, a small dot before names, pills, scorecard numbers); the accent green appears only on interactive things. Blå leading → blue, Orange leading → orange, Lika → neutral grey.
+
+### 11.2 Typography
+
+- **System font only** (no web fonts, works offline): `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif`. Display text uses `"SF Pro Rounded", "SF Pro Display", "Segoe UI Variable Display"` first.
+- All numbers use `font-variant-numeric: tabular-nums` so columns line up.
+- Size scale (px, iPhone): hole number 96 / weight 800 / tracking −0.04em / line-height 0.86 · screen title on the header 40 / 800 / −0.03em · winner on Slutresultat 56 / 800 / −0.035em · result values 22 / 700 · player name 17 / 600 · body 16 · secondary 13–15 · labels 12–13 uppercase with +0.04–0.12em tracking · fine print 11–12.
+- Big text gets negative tracking and tight leading; small labels get positive tracking. Emphasis comes from weight, not extra size.
+- Spacing and type in `rem` in the real build, so the iPhone text-size setting scales the layout.
+
+### 11.3 Layout and spacing
+
+- 4 px grid. Screen side margin **16 px**; section gap **24 px**; gap between the two team groups 12 px.
+- Corner radii: cards / lists / player-row groups **18 px**, the overlapping sheet **26 px** (top corners), buttons and the Dubbla button **26 px** (pill), stepper / segmented control **22 px**, chips 15 px, icon wells round.
+- Touch targets at least **44 × 44 px**. Player rows ≈ 62 px high; primary buttons 52 px.
+- Respect the iPhone safe areas (`env(safe-area-inset-*)`): the header runs up under the status bar; the bottom toolbar pads for the home indicator.
+- Light-mode cards get a very soft shadow (`0 1px 2px rgba(0,0,0,.04), 0 6px 20px -10px rgba(10,40,25,.18)`); dark mode uses no shadow, only the lighter surface colour.
+
+### 11.4 Components
+
+- **Fairway header** (Hem, Hål, Slutresultat): vertical stripes alternating `--hero` / `--hero-2` every 46 px, a faint dark gradient at the top for status-bar legibility, and a small white flag mark. On Hål it shows: nav row (‹ Hem · course name · Scorekort), "HÅL" label, the big hole number, "Par 3 / Index 16" on the right, and three chips: running score before the hole (team dot + "Blå 14 upp"), multiplier ("×4"), tee order (flag + "Blå slår ut först" / "Valfri ordning").
+- **Sheet:** the content below the header sits on a `--bg` sheet that overlaps the header by 26 px with rounded top corners.
+- **Player row** (grouped under team headings "● BLÅ" / "● ORANGE" with the team's poäng total on the right): name (17/600) followed by one small dot per extra stroke on this hole, a line under it with "+1 slag" and/or a green **Birdie** tag; then poäng (big number + "POÄNG" label); then the **stepper**; then a small outlined **Stryk** button (filled when active; the stepper then shows "STRUKEN").
+- **Stepper:** empty state is an outlined pill labelled "Par 3" (first tap = par); then − value +. A birdie value gets a thin accent ring around the number, like a circled score on a paper card.
+- **Närmast hål:** segmented control with the four names (each with a team dot) and "Ingen"; tapping the selected one clears it. A hint under it: "Bara bollar som nått green på 1 slag (par 3)."
+- **Dubbla:** only when allowed, a full-width orange-tinted pill "Orange dubblar ×2 → ×4". Once called it becomes a card: big "×4", "Orange har dubblat / Gäller från hål 13 och resten av rundan", and "Ångra" (only while on that hole).
+- **Result panel:** card titled "RESULTAT HÅL 13" with the green "ALLA FYRA · DUBBELT" badge on a sweep; one row per contest (name, detail such as "David · 3 p" or "4–5", and a team pill or a grey "Ingen" pill); footer with "Hålets värde" (e.g. "Orange +32", with the maths "4 punkter × 4 × 2" under it) and "Ny ställning". Before the hole is complete: a quiet placeholder card.
+- **Bottom toolbar** (translucent, blurred): "‹ Hål 12 · 13 av 18 · Hål 14 ›" on Hål; the main action ("Starta runda") on Ny runda.
+- **Hem:** header with date and "Umbriago" and a frosted "Pågående runda" card (course · hole, score chip, ×-chip, white "Fortsätt runda" button); below on the sheet: "+ Ny runda", the backup banner, "Senaste rundor" list with result pills, and a 2-column grid of tiles for Spelare, Banor, Historik, Regler, Säkerhetskopia.
+- **Scorekort:** compact table: Hål · Par · the four players (header in team colours; strokes with poäng as a small number beside them, birdies circled) · "Vinst" (four tiny dots in contest order individuell · lag · närmast · birdie, filled blue/orange, hollow = nobody) · × (orange on the hole where a double was called, ⚠ if it breaks the rule after an edit) · Ställning (number coloured by the leading team, "Lika" when level). UT / IN / TOT subtotal rows. A legend under the table.
+- **Slutresultat:** header with course · date, "Blå vinner", "med 34 punkter", the winners' names; then the "Uppgörelse · 5 kr per punkt" list ("Cilla → Anna 170 kr"), a line explaining the sum, "Visa scorekort", "Säkerhetskopiera nu" (secondary) and "Klar" (primary).
+- **Wide layout (≥ 900 px):** sidebar navigation (230 px, `--surface2`), the hole screen as a 430 px column (header included), and the scorecard filling the rest.
+
+### 11.5 Motion and feedback
+
+- Press feedback **on touch-down**: buttons scale to 0.96 in ~90 ms ease-out. No tap delay.
+- Value changes (stroke, poäng, running score) update instantly; no animation that delays reading a number.
+- Screen and sheet transitions use **critically damped springs** (no bounce; response ≈ 0.3–0.4 s). Moving between holes slides horizontally in the direction of travel (next = from the right, previous = from the left), and back the same way.
+- The result panel appears with a short fade + 8 px rise when the hole becomes complete; the "Alla fyra" badge may get one gentle scale-in. Nothing loops.
+- `prefers-reduced-motion`: slides become short cross-fades. `prefers-reduced-transparency`: toolbar and frosted card become solid. `prefers-contrast: more`: solid surfaces with visible borders.
+- Optional light haptic (where the platform allows) only on meaningful moments: hole complete, double called.
