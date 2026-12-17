@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 — Spec fix
+
+- `SPEC.md` §6: Kungsbacka GK is par 72 (the hole table adds up to 72), not 71. Text only; the app already showed 72.
+
 ## 2026-12-15 — Stage 1: the app
 
 - **Project setup:** Vite + React + TypeScript scaffold, Vitest, oxlint. Vite `base` is `/golf_app/` for GitHub Pages.

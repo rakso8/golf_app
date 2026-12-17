@@ -217,7 +217,7 @@ The first run creates the course **Kungsbacka GK** (from the rules sheet):
 | Par | 3 | 4 | 5 | 4 | 4 | 5 | 3 | 4 | 4 | 4 | 4 | 5 | 3 | 4 | 4 | 5 | 4 | 3 |
 | Index | 15 | 7 | 11 | 17 | 1 | 9 | 13 | 3 | 5 | 6 | 2 | 12 | 16 | 10 | 18 | 4 | 8 | 14 |
 
-(Par 71.) It's seeded once and is an ordinary course afterwards: editable and deletable.
+(Par 72: 36 out, 36 in.) It's seeded once and is an ordinary course afterwards: editable and deletable.
 
 ---
 
