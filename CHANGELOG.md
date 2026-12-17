@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 — Home card score fix
+
+- Hem: the "Pågående runda" card now shows the latest score (every completed hole counts) instead of the score from before the current hole.
+
 ## 2026-12-17 — Spec fix
 
 - `SPEC.md` §6: Kungsbacka GK is par 72 (the hole table adds up to 72), not 71. Text only; the app already showed 72.

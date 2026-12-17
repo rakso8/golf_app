@@ -11,8 +11,10 @@ import { navigate, paths } from '../lib/router.ts';
 
 function ContinueCard({ round }: { round: Round }) {
   const h = round.currentHole;
-  // Score before the hole you're on, and the multiplier in force there.
-  const score = scoreAfterHole(round, h - 1);
+  // Latest score: every completed hole counts (incomplete holes count 0),
+  // so a hole you've just finished shows up straight away. Multiplier is
+  // the one in force on the hole you're on.
+  const score = scoreAfterHole(round, 18);
   const mult = doublingMultiplier(round, h);
   return (
     <div className="cont">
